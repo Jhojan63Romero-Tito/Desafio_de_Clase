@@ -1,0 +1,267 @@
+/* CONFIGURACIÓN CYBERPUNK NEÓN */
+body {
+    font-family: 'Rajdhani', sans-serif;
+    background-color: #080810;
+    color: #c3c9db;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-size: 1.1rem;
+}
+
+/* Rejilla de fondo holográfica */
+.cyber-grid {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: linear-gradient(rgba(24, 24, 48, 0.25) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(24, 24, 48, 0.25) 1px, transparent 1px);
+    background-size: 35px 35px;
+    z-index: -1;
+}
+
+.header-principal {
+    text-align: center;
+    padding: 35px 20px;
+    background: rgba(10, 10, 20, 0.9);
+    border-bottom: 2px solid #00f0ff;
+    box-shadow: 0 0 25px rgba(0, 240, 255, 0.2);
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Orbitron', sans-serif;
+    margin: 6px 0;
+}
+
+/* Clases de iluminación de textos Neón */
+.neon-texto-azul { color: #00f0ff; text-shadow: 0 0 12px rgba(0, 240, 255, 0.6); }
+.neon-texto-verde { color: #39ff14; text-shadow: 0 0 12px rgba(57, 255, 20, 0.6); }
+.neon-texto-amarillo { color: #fffb00; text-shadow: 0 0 12px rgba(255, 251, 0, 0.6); }
+.neon-texto-magenta { color: #ff007f; text-shadow: 0 0 12px rgba(255, 0, 127, 0.6); }
+.neon-texto-cian { color: #00ffcc; text-shadow: 0 0 12px rgba(0, 255, 204, 0.6); }
+
+.tarjeta-autor {
+    background: rgba(57, 255, 20, 0.05);
+    display: inline-block;
+    padding: 4px 22px;
+    border-radius: 4px;
+    border: 1px dashed #39ff14;
+    margin: 12px 0;
+    color: #39ff14;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* NAVEGACIÓN EN PESTAÑAS COMPACTAS */
+.menu {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.btn-menu {
+    font-family: 'Orbitron', sans-serif;
+    padding: 12px 22px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    background: #101022;
+    color: #8f9bb3;
+    border: 1px solid #202040;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+.btn-menu:hover {
+    background: #1a1a3a;
+    color: #ffffff;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+}
+
+.btn-menu.activo {
+    background: #00f0ff;
+    color: #000000;
+    border-color: #00f0ff;
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.6);
+}
+
+/* CONTENEDOR CENTRAL DE INTERFAZ */
+.contenedor-principal {
+    max-width: 950px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.tarjeta-dinamica {
+    background: rgba(15, 15, 30, 0.96);
+    padding: 35px;
+    border-radius: 8px;
+    margin-bottom: 40px;
+}
+
+/* Bordes Neón por Sección */
+.neon-borde-azul { border: 2px solid #00f0ff; box-shadow: 0 0 22px rgba(0, 240, 255, 0.15); }
+.neon-borde-amarillo { border: 2px solid #fffb00; box-shadow: 0 0 22px rgba(255, 251, 0, 0.15); }
+.neon-borde-magenta { border: 2px solid #ff007f; box-shadow: 0 0 22px rgba(255, 0, 127, 0.15); }
+.neon-borde-cian { border: 2px solid #00ffcc; box-shadow: 0 0 22px rgba(0, 255, 204, 0.15); }
+
+/* CONTENEDOR EXCLUSIVO PARA CENTRAR TUS IMÁGENES */
+.contenedor-imagen-centrada {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 25px auto;
+    width: 100%;
+    text-align: center;
+}
+
+.contenedor-imagen-centrada img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border: 2px solid #1f1f3d;
+    border-radius: 6px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+}
+
+/* CAJAS DE INFORMACIÓN TEÓRICA */
+.bloque-teorico-neon {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 22px 26px;
+    border-radius: 6px;
+    border: 1px solid #1c1c3a;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.bloque-teorico-neon h4 {
+    color: #00f0ff;
+    margin-top: 0;
+    font-size: 1.2rem;
+    border-bottom: 1px solid #1f1f3d;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+}
+
+/* Bordes personalizados para la teoría de las pestañas reales */
+.bloque-teorico-neon.border-amarillo { border-left: 4px solid #fffb00; }
+.bloque-teorico-neon.border-magenta { border-left: 4px solid #ff007f; }
+.bloque-teorico-neon.border-cian { border-left: 4px solid #00ffcc; }
+
+/* DISEÑO VISUAL DE LOS FORMULARIOS INTERACTIVOS */
+.formulario-cyber {
+    background: #090914;
+    padding: 20px;
+    border-radius: 6px;
+    border-left: 4px solid #00f0ff;
+    margin-top: 20px;
+}
+
+.formulario-cyber-aplicado {
+    background: #080815;
+    padding: 30px;
+    border-radius: 6px;
+    position: relative;
+    margin-top: 30px;
+    border: 1px solid #1e1e3a;
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.6);
+}
+
+.form-header-decoracion {
+    position: absolute;
+    top: -12px; left: 25px;
+    padding: 3px 15px;
+    font-size: 0.75rem;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
+    color: #000;
+    border-radius: 3px;
+}
+.form-header-decoracion.amarillo { background: #fffb00; box-shadow: 0 0 10px #fffb00; }
+.form-header-decoracion.magenta { background: #ff007f; box-shadow: 0 0 10px #ff007f; }
+.form-header-decoracion.cian { background: #00ffcc; box-shadow: 0 0 10px #00ffcc; }
+
+.input-container {
+    display: flex;
+    gap: 12px;
+    margin: 15px 0 5px 0;
+}
+
+input[type="number"] {
+    font-family: 'Rajdhani', sans-serif;
+    background: #121226;
+    border: 1px solid #2b2b54;
+    color: #ffffff;
+    padding: 14px;
+    font-size: 1.1rem;
+    border-radius: 4px;
+    flex-grow: 1;
+    font-weight: bold;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: #00f0ff;
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.3);
+}
+
+/* ESTILOS DE LOS BOTONES COMMAND DE ACCIÓN */
+.btn-cyber {
+    font-family: 'Orbitron', sans-serif;
+    padding: 12px 26px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    text-transform: uppercase;
+    transition: all 0.25s ease;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+.btn-cyber.azul { background: #00f0ff; color: #000; }
+.btn-cyber.azul:hover { box-shadow: 0 0 15px #00f0ff; filter: brightness(1.1); }
+.btn-cyber.verde { background: #39ff14; color: #000; }
+.btn-cyber.verde:hover { box-shadow: 0 0 15px #39ff14; filter: brightness(1.1); }
+.btn-cyber.amarillo { background: #fffb00; color: #000; }
+.btn-cyber.amarillo:hover { box-shadow: 0 0 15px #fffb00; filter: brightness(1.1); }
+.btn-cyber.magenta { background: #ff007f; color: #000; }
+.btn-cyber.magenta:hover { box-shadow: 0 0 15px #ff007f; filter: brightness(1.1); }
+.btn-cyber.cian { background: #00ffcc; color: #000; }
+.btn-cyber.cian:hover { box-shadow: 0 0 15px #00ffcc; filter: brightness(1.1); }
+
+/* SECCIÓN DE CONSOLAS DE RESPUESTA */
+.resultado-cyber, .resultado-cyber-consola {
+    margin-top: 18px;
+    background: #04040a;
+    border: 1px solid #1a1a35;
+    padding: 18px;
+    border-radius: 4px;
+    color: #00ffcc;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+}
+
+.resultado-cyber-consola {
+    border: 1px dashed #222244;
+    color: #ffffff;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.lista-cyber { list-style: none; padding: 0; margin: 0; }
+.lista-cyber li { padding: 6px 0; border-bottom: 1px solid #0f0f22; color: #fffb00; }
+
+.badge-positivo { color: #39ff14; text-shadow: 0 0 5px rgba(57, 255, 20, 0.3); }
+.badge-negativo { color: #ff007f; text-shadow: 0 0 5px rgba(255, 0, 127, 0.3); }
+
+.img-reemplazo { 
+    background: #121224; 
+    padding: 20px; 
+    border-radius: 4px; 
+    font-size: 0.85rem; 
+    color: #505a70; 
+    text-align: center; 
+    border: 1px dashed #222244;
+    width: 250px;
+}

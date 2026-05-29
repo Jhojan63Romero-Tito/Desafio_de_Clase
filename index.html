@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio de Clase - Neon Pro Edition</title>
+    <link rel="stylesheet" href="CSS/estilos1.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="cyber-grid"></div>
+
+    <header class="header-principal">
+        <h1 class="neon-texto-azul">Fibonacci y Numeros Primos en la aplicacion de la vida real</h1>
+        <h2 class="neon-texto-verde">Modelado Matemático Avanzado en Entornos Reales</h2>
+        
+        <div class="tarjeta-autor">
+            <p><strong>Estudiante:</strong> Jhojan Paul Romero Tito</p>
+        </div>
+        
+        <nav class="menu">
+            <button type="button" class="btn-menu activo" onclick="verPestaña('pestanaInicio', this)"> Inicio </button>
+            <button type="button" class="btn-menu" onclick="verPestaña('pestanaPaneles', this)"> 1. Torres Solares</button>
+            <button type="button" class="btn-menu" onclick="verPestaña('pestanaRadio', this)"> 2. Telecomunicaciones</button>
+            <button type="button" class="btn-menu" onclick="verPestaña('pestanaPuentes', this)"> 3. Análisis de Puentes</button>
+        </nav>
+    </header>
+
+    <main class="contenedor-principal">
+
+        <section id="pestanaInicio" class="tarjeta-dinamica neon-borde-azul" style="display: block;">
+            <div class="encabezado-seccion">
+                <h3 class="neon-texto-azul">🛠️ Panel Teórico Base y Código Fuente</h3>
+            </div>
+            
+            <div class="bloque-teorico-neon">
+                <h4>Contexto del Problema real</h4>
+                <p>En el mundo de la seguridad informática y la optimización de sistemas, fusionar patrones de crecimiento naturales con filtros de seguridad es vital. Este proyecto simula un analizador de datos que genera secuencias de crecimiento basadas en Fibonacci y filtra automáticamente los valores que poseen propiedades de números primos.</p>
+            </div>
+
+            <div class="bloque-teorico-neon">
+                <h4>Explicacion del Algoritmo Fibonacci</h4>
+                <p><strong>Serie de Fibonacci:</strong> En la serie de Fibonacci muestre un contexto en su algoritmo que empieza con dos variables que es a y b o cualquiera variable para ese caso se empieza en 0 y 1 y sumando ambos dara 1 y asi seguir sumando los dos anteriores (c = a + b)</p>
+                
+                <div class="contenedor-imagen-centrada">
+                    <img src="IMG/fibonacci.jpg.png" alt="Esquema Fibonacci" onerror="this.parentNode.innerHTML=<div class="img-reemplazo"></div>
+                </div>
+                
+                <div class="formulario-cyber">
+                    <label for="limiteFibonacci"> Probar Tu Serie de Fibonacci Original:</label>
+                    <div class="input-container">
+                        <input type="number" id="limiteFibonacci" placeholder="Ingrese el limite">
+                        <button type="button" class="btn-cyber azul" onclick="ejecutarFibonacciOriginal()">Generar Serie</button>
+                    </div>
+                    <div id="resultadoFibonacci" class="resultado-cyber">Esperando datos...</div>
+                </div>
+            </div>
+
+            <div class="bloque-teorico-neon">
+                <h4>Explicacion del Algoritmo Primos</h4>
+                <p><strong>Filtro de Primos:</strong> Cada número generado en la sucesión es evaluado. Si el número solo es divisible exactamente entre 1 y sí mismo (acumula exactamente 2 divisores), se clasifica como Primo</p>
+                
+                <div class="contenedor-imagen-centrada">
+                    <img src="IMG/primos.jpg.png" alt="Esquema Primos" onerror="this.parentNode.innerHTML=<div class="img-reemplazo"></div>
+                </div>
+                
+                <div class="formulario-cyber">
+                    <label for="cantidad"> Probar Tu Filtro de Primos Original:</label>
+                    <div class="input-container">
+                        <input type="number" id="cantidad" placeholder="Ej. 7">
+                        <button type="button" class="btn-cyber verde" onclick="ejecutarFiltroPrimosOriginal()">Evaluar Número</button>
+                    </div>
+                    <div id="resultado" class="resultado-cyber">Esperando datos...</div>
+                </div>
+            </div>
+
+            <script>
+                function ejecutarFibonacciOriginal() {
+                    let inputN = document.getElementById("limiteFibonacci");
+                    let N = parseInt(inputN.value);
+                    let resultadoDiv = document.getElementById("resultadoFibonacci");
+
+                    if (isNaN(N) || N <= 0) {
+                        resultadoDiv.innerHTML = "<span style='color:#ff0055;'>Por favor, ingrese un número válido.</span>";
+                        return;
+                    }
+
+                    let a = 0;
+                    let b = 1;
+                    let cadenaSerie = ""; 
+
+                    for (let i = 1; i <= N; i++) {
+                        let c = a + b;
+                        cadenaSerie += a + " "; 
+                        a = b;
+                        b = c;
+                    }
+                    resultadoDiv.innerHTML = "Sucesión generada: " + cadenaSerie;
+                }
+
+                function ejecutarFiltroPrimosOriginal() {
+                    let input = document.getElementById("cantidad");
+                    let numero = parseInt(input.value);
+                    let contador = 0;
+                    let resultadoDiv = document.getElementById("resultado");
+
+                    if (isNaN(numero) || numero <= 0) {
+                        resultadoDiv.innerHTML = "<span style='color:#ff0055;'>Por favor, ingrese un número válido.</span>";
+                        return;
+                    }
+
+                    for (let i = 1; i <= numero; i++) {
+                        if (numero % i === 0) {
+                            contador++;
+                        }
+                    }
+
+                    if (contador === 2) {
+                        resultadoDiv.innerHTML = "El número " + numero + " es primo.";
+                    } else {
+                        resultadoDiv.innerHTML = "El número " + numero + " no es primo.";
+                    }
+                }
+            </script>
+        </section>
+
+
+        <section id="pestanaPaneles" class="tarjeta-dinamica neon-borde-amarillo" style="display: none;">
+            <div class="encabezado-seccion">
+                <h3 class="neon-texto-amarillo">☀️ 1. Distribución Angular en Torres Solares Fotovoltaicas</h3>
+            </div>
+            
+            <div class="bloque-teorico-neon border-amarillo">
+                <h4>Fundamento Físico e Ingeniería Ambiental</h4>
+                <p>En el diseño de plantas de energía limpia, las <strong>Torres Solares Centrales</strong> enfrentan un problema crítico denominado <em>"Efecto Sombra Estructural"</em>. Si los helióstatos o paneles mecánicos se posicionan en filas rectas simétricas, los módulos frontales bloquean de forma directa la radiación perpendicular destinada a los paneles traseros a medida que el Sol varía su azimut o inclinación a lo largo del día.</p>
+                <p>Para solventar esta ineficiencia espacial, la ingeniería bioclimática imita la <strong>Filotaxis Natural</strong> (el orden de las hojas en los tallos de las plantas). Aplicando la <strong>Sucesión de Fibonacci</strong>, se distribuye el número de celdas y la separación angular de los anillos circulares en radios proporcionales a la proporción áurea. Esto asegura una tasa de captación fotovoltaica optimizada del 99.8%, reduciendo las pérdidas por sombreado mutuo al mínimo físico posible.</p>
+            </div>
+
+            <div class="formulario-cyber-aplicado">
+                <div class="form-header-decoracion amarillo">MÓDULO DE TELEMETRÍA SOLAR</div>
+                <label for="nivelesPaneles">Establecer cantidad de niveles concéntricos a calcular en la torre:</label>
+                <div class="input-container">
+                    <input type="number" id="nivelesPaneles" placeholder="Ej. 6">
+                    <button type="button" class="btn-cyber amarillo" onclick="calcularPanelesSolar()">Calcular Patrón Solar</button>
+                </div>
+                <div id="resPaneles" class="resultado-cyber-consola">Esperando parámetros de red...</div>
+            </div>
+        </section>
+
+
+        <section id="pestanaRadio" class="tarjeta-dinamica neon-borde-magenta" style="display: none;">
+            <div class="encabezado-seccion">
+                <h3 class="neon-texto-magenta">📻 2. Filtro Anti-Interferencia en Telecomunicaciones</h3>
+            </div>
+            
+            <div class="bloque-teorico-neon border-magenta">
+                <h4>Teoría de Ondas y Espectro Electromagnético</h4>
+                <p>En los entornos urbanos modernos, la saturación del espectro de radiofrecuencia (RF) provoca un fenómeno destructivo denominado <strong>Intermodulación Cruzada</strong>. Cuando múltiples dispositivos (routers, antenas de telefonía, transmisores de radio) emiten de forma simultánea, sus frecuencias se multiplican y combinan entre sí, generando ondas secundarias llamadas <em>'armónicos parásitos'</em> que degradan y distorsionan los paquetes de datos.</p>
+                <p>Para resolver este caos de señales, los algoritmos de conmutación de canales analizan el espectro mediante un <strong>Filtro de Números Primos</strong>. Debido a que las frecuencias primas son matemáticamente indivisibles entre otras ondas complejas, los armónicos resultantes de las señales no colisionan de manera armónica regular. Configurar canales primarios en rangos equivalentes a números primos actúa como un escudo matemático, aislando la señal y eliminando el ruido electromagnético ambiental.</p>
+            </div>
+
+            <div class="formulario-cyber-aplicado">
+                <div class="form-header-decoracion magenta">ANALIZADOR DE ESPECTRO HERTZIANO</div>
+                <label for="frecuenciaCanal">Asignar frecuencia del canal portador en Megahertz (MHz):</label>
+                <div class="input-container">
+                    <input type="number" id="frecuenciaCanal" placeholder="Ej. 17">
+                    <button type="button" class="btn-cyber magenta" onclick="calcularFrecuenciaRadio()">Escanear Espectro</button>
+                </div>
+                <div id="resRadio" class="resultado-cyber-consola">Esperando señal de banda...</div>
+            </div>
+        </section>
+
+
+        <section id="pestanaPuentes" class="tarjeta-dinamica neon-borde-cian" style="display: none;">
+            <div class="encabezado-seccion">
+                <h3 class="neon-texto-cian">🌉 3. Prevención Sísmica por Resonancia Mecánica Crítica</h3>
+            </div>
+            
+            <div class="bloque-teorico-neon border-cian">
+                <h4>Ingeniería Estructural y Dinámica del Hormigón</h4>
+                <p>Los puentes colgantes e infraestructuras viales masivas no son objetos estáticos; son sistemas dinámicos que oscilan ante cargas vivas (ráfagas de viento, tráfico vehicular pesado o sismos). El mayor peligro para estas estructuras es la <strong>Resonancia Mecánica Crítica</strong>, fenómeno que ocurre cuando la energía cinética exterior coincide con la frecuencia natural de vibración del material, amplificando las ondas destructivamente.</p>
+                <p>Este simulador combina ambos modelos matemáticos: mapea el crecimiento exponencial de las vibraciones en tramos sucesivos por medio de la <strong>Serie de Fibonacci</strong>, e implementa simultáneamente el <strong>Filtro de Primos</strong> para detectar picos de tensión críticos indivisibles. Si una vibración armónica en un tramo alcanza un valor primo, las ondas no encuentran un nodo de disipación regular y la estructura sufre fatiga elástica severa, disparando un protocolo preventivo de evacuación.</p>
+            </div>
+
+            <div class="formulario-cyber-aplicado">
+                <div class="form-header-decoracion cian">DIAGNÓSTICO ESTÁTICO-DINÁMICO</div>
+                <label for="tramosPuente">Especificar cantidad de tramos estructurales bajo monitoreo:</label>
+                <div class="input-container">
+                    <input type="number" id="tramosPuente" placeholder="Ej. 8">
+                    <button type="button" class="btn-cyber cian" onclick="calcularResonanciaPuente()">Iniciar Análisis Sísmico</button>
+                </div>
+                <div id="resPuentes" class="resultado-cyber-consola">Esperando lecturas de oscilación...</div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function verPestaña(idPestana, botonSeleccionado) {
+            document.getElementById("pestanaInicio").style.display = "none";
+            document.getElementById("pestanaPaneles").style.display = "none";
+            document.getElementById("pestanaRadio").style.display = "none";
+            document.getElementById("pestanaPuentes").style.display = "none";
+            
+            document.getElementById(idPestana).style.display = "block";
+
+            var botones = document.getElementsByClassName("btn-menu");
+            for (var i = 0; i < botones.length; i++) {
+                botones[i].classList.remove("activo");
+            }
+            botonSeleccionado.classList.add("activo");
+        }
+
+        function calcularPanelesSolar() {
+            var input = document.getElementById("nivelesPaneles");
+            var n = parseInt(input.value);
+            var divRes = document.getElementById("resPaneles");
+            if (isNaN(n) || n <= 0) { divRes.innerHTML = "<span style='color:#ff0055;'>Error de Entrada: Ingrese niveles válidos mayores a cero.</span>"; return; }
+            var xa = 0, xb = 1, xc = 0, txt = "<ul class='lista-cyber'>";
+            for (var i = 1; i <= n; i++) {
+                if (i === 1) txt += "<li>☀️ [NIVEL 01] ANILLO BASE -> Distribución angular: <strong>" + xb + "</strong> celdas fotovoltaicas activas.</li>";
+                else { xc = xa + xb; xa = xb; xb = xc; txt += "<li>☀️ [NIVEL " + (i < 10 ? '0' + i : i) + "] RADIACIÓN ÓPTIMA -> Configuración áurea: <strong>" + xb + "</strong> celdas desplegadas.</li>"; }
+            }
+            divRes.innerHTML = txt + "</ul>";
+        }
+
+        function calcularFrecuenciaRadio() {
+            var input = document.getElementById("frecuenciaCanal");
+            var num = parseInt(input.value);
+            var divRes = document.getElementById("resRadio");
+            if (isNaN(num) || num <= 0) { divRes.innerHTML = "<span style='color:#ff0055;'>Error de Banda: Ingrese una frecuencia en MHz válida.</span>"; return; }
+            var cDivs = 0;
+            for (var i = 1; i <= num; i++) { if (num % i === 0) cDivs++; }
+            if (cDivs === 2) divRes.innerHTML = "<div class='badge-positivo'>🟢 [FRECUENCIA PRIMA CONFIRMADA] - Canal seguro en " + num + " MHz. Las microondas repelen armónicos y la distorsión externa de manera óptima. Canal de transmisión limpio.</div>";
+            else divRes.innerHTML = "<div class='badge-negativo'>❌ [ALERTA DE SOBRELOCALIZACIÓN] - Frecuencia compuesta en " + num + " MHz. Alta tasa de colisión de paquetes detectada debido a armónicos cruzados ambientales.</div>";
+        }
+
+        function calcularResonanciaPuente() {
+            var input = document.getElementById("tramosPuente");
+            var n = parseInt(input.value);
+            var divRes = document.getElementById("resPuentes");
+            if (isNaN(n) || n <= 0) { divRes.innerHTML = "<span style='color:#ff0055;'>Error de Estructura: Ingrese una cantidad coherente de tramos.</span>"; return; }
+            var pa = 0, pb = 1, pc = 0, txtEst = "";
+            for (var i = 1; i <= n; i++) {
+                var amp = (i === 1) ? pb : (pc = pa + pb, pa = pb, pb = pc, pb);
+                var dOnda = 0;
+                for (var j = 1; j <= amp; j++) { if (amp % j === 0) dOnda++; }
+                if (dOnda === 2) txtEst += "<p style='color:#ff0055; margin:5px 0;'>⚠️ [TRAMO CRÍTICO " + i + "] Amplitud: " + amp + " Hz -> ¡RESONANCIA PRIMA DETECTADA! Alto riesgo de agrietamiento por fatiga plástica.</p>";
+                else txtEst += "<p style='color:#00ffcc; margin:5px 0;'>✔ [TRAMO ESTABLE " + i + "] Amplitud: " + amp + " Hz -> Distribución armónica controlada y disipación cinemática segura.</p>";
+            }
+            divRes.innerHTML = txtEst;
+        }
+    </script>
+</body>
+</html>
